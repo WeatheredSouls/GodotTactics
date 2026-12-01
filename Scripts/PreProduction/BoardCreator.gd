@@ -7,6 +7,10 @@ extends Node
 @export var height: int = 8
 @export var pos: Vector2i
 var _oldPos: Vector2i
+
+@export var facingIndicatorPrefab:PackedScene
+var facingIndicator:FacingIndicator
+
 var tiles = {}
 var tileViewPrefab = preload("res://Prefabs/Tile.tscn")
 var tileSelectionIndicatorPrefab = preload("res://Prefabs/Tile Selection Indicator.tscn")
@@ -33,6 +37,10 @@ var max:Vector2i:
 func _ready():
 	marker = tileSelectionIndicatorPrefab.instantiate()
 	add_child(marker)
+	
+	facingIndicator = facingIndicatorPrefab.instantiate()
+	facingIndicator.visible = false
+	marker.add_child(facingIndicator)
 	
 	pos = Vector2i(0,0)
 	_oldPos = pos
@@ -117,6 +125,7 @@ func LoadMap(saveFile):
 		var save_height = save_game.get_8()
 		
 		var t: Tile = _Create()
+		t.name = "Tile_{0}_{1}".format([save_x, save_z])
 		t.Load(Vector2i(save_x, save_z) , save_height)
 		tiles[Vector2i(t.pos.x,t.pos.y)] = t
 		
@@ -168,6 +177,7 @@ func LoadMapJSON(saveFile):
 
 	for mtile in data["tiles"]:
 		var t: Tile = _Create()
+		t.name = "Tile_{0}_{1}".format([mtile["pos_x"], mtile["pos_z"]])
 		t.Load(Vector2(mtile["pos_x"], mtile["pos_z"]) , mtile["height"])
 		tiles[Vector2i(t.pos.x,t.pos.y)] = t
 		
@@ -209,6 +219,7 @@ func _GetOrCreate(p: Vector2i):
 		return tiles[p]
 	
 	var t: Tile = _Create()
+	t.name = "Tile_{0}_{1}".format([p.x, p.y])
 	t.Load(p, 0)
 	tiles[p] = t
 	

@@ -13,6 +13,7 @@ func Init():
 	SelectTile(p)
 
 	SpawnTestUnits()
+	AddVictoryCondition()
 	
 	_owner.cameraController.setFollow(_owner.board.marker)
 	
@@ -46,6 +47,17 @@ func SpawnTestUnits():
 		unit.dir = randi_range(0,3)
 		unit.Match()
 		
-		units.append(unit)
+		_owner.AddUnit(unit)
 	
 	SelectTile(units[0].tile.pos)
+
+func AddVictoryCondition ():
+	var enemy:Unit = Global.battleController.units[-1]	
+	var vc:DefeatTargetVictoryCondition = DefeatTargetVictoryCondition.new()
+	Global.battleController.add_child(vc)	
+	vc.name = "Defeat {0} Victory Condition".format([enemy.name])
+	Global.battleController.victoryCondition = vc
+	
+	vc.target = enemy
+	var health:Health = enemy.health
+	health.minHP = 10

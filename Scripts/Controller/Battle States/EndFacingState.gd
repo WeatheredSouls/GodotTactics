@@ -9,11 +9,18 @@ func Enter():
 	super()
 	startDir = turn.actor.dir
 	SelectTile(turn.actor.tile.pos)
+	_owner.facingIndicator.visible = true
+	_owner.facingIndicator.SetDirection(turn.actor.dir)
+
+func Exit():
+	_owner.facingIndicator.visible = false
+	super()
 
 func OnMove(e:Vector2i):
 	var rotatedPoint = _owner.cameraController.AdjustedMovement(e)
 	turn.actor.dir = Directions.ToDir(rotatedPoint)
 	turn.actor.Match()
+	_owner.facingIndicator.SetDirection(turn.actor.dir)
 
 func OnFire(e:int):
 	match e:

@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://dp66vh5lsc36m"]
+
+[ext_resource type="Script" path="res://Scripts/View Model Component/FacingIndicator.gd" id="1_slsvl"]
+[ext_resource type="Material" uid="uid://otajfs25t56m" path="res://Materials/Default.tres" id="2_o7rvg"]
+[ext_resource type="Material" uid="uid://b4otlkx6186ir" path="res://Materials/Selection.tres" id="3_52wbp"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_y2xbl"]
+
+[node name="Facing Indicator" type="Node3D" node_paths=PackedStringArray("directions")]
+script = ExtResource("1_slsvl")
+directions = [NodePath("South"), NodePath("East"), NodePath("North"), NodePath("West")]
+normal = ExtResource("2_o7rvg")
+selected = ExtResource("3_52wbp")
+
+[node name="South" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0.6, 0.3)
+mesh = SubResource("SphereMesh_y2xbl")
+
+[node name="East" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0.3, 0.6, 0)
+mesh = SubResource("SphereMesh_y2xbl")
+
+[node name="North" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0.6, -0.3)
+mesh = SubResource("SphereMesh_y2xbl")
+
+[node name="West" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.3, 0.6, 0)
+mesh = SubResource("SphereMesh_y2xbl")

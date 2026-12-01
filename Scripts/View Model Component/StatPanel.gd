@@ -23,8 +23,8 @@ func GetAnchor(anchorName: String):
 	return null
 
 func Display(obj:Node):
-	#Temp until later lesson when we add a component to determine unit alliances
-	background.texture = [allyBackground, enemyBackground].pick_random()
+	var alliance:Alliance = obj.alliance
+	background.texture = enemyBackground if alliance.type == AllianceType.Alliances.Enemy else allyBackground
 	#avatar.texture = #Need a component which provides this data
 	nameLabel.text = obj.name
 	var stats:Stats = obj.stats

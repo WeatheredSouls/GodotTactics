@@ -92,3 +92,9 @@ func RefreshSecondaryStatPanel(p:Vector2i):
 
 func OnQuit():
 	get_tree().quit()
+
+func DidPlayerWin():
+	return _owner.victoryCondition.victor == AllianceType.Alliances.Hero
+
+func IsBattleOver():
+	return _owner.victoryCondition.victor != AllianceType.Alliances.None

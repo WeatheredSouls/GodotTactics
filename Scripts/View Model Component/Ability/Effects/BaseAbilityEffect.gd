@@ -21,10 +21,10 @@ func Apply(target:Tile):
 		return
 	if Global.GetChildOfType(self, HitRate).RollForHit(target):
 		print("Hit")
-		hitController.HitNotification.emit(OnApply(target))
+		hitController.HitNotification.emit(OnApply(target), self)
 	else:
 		print("Missed")
-		hitController.MissedNotification.emit()
+		hitController.MissedNotification.emit(self)
 
 func OnApply(target:Tile):
 	pass

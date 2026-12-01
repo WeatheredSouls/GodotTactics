@@ -1,11 +1,8 @@
 extends BattleState
 
 @export var selectUnitState: State
+@export var endBattleState: State
 var data: ConversationData
-
-func _ready():
-	super()
-	data = load("res://Data/Conversations/IntroScene2.tres")
 
 func AddListeners():
 	super()
@@ -17,6 +14,14 @@ func RemoveListeners():
 
 func Enter():
 	super()
+	
+	if IsBattleOver():
+		if DidPlayerWin():
+			data = load("res://Data/Conversations/OutroSceneWin.tres")
+		else:
+			data = load("res://Data/Conversations/OutroSceneLose.tres")
+	else:
+		data = load("res://Data/Conversations/IntroScene2.tres")
 	_owner.conversationController.Show(data)
 
 func OnFire(e:int):
@@ -24,5 +29,8 @@ func OnFire(e:int):
 	_owner.conversationController.Next()
 	
 func OnCompleteConversation():
-	_owner.stateMachine.ChangeState(selectUnitState)
+	if IsBattleOver():
+		_owner.stateMachine.ChangeState(endBattleState)
+	else:
+		_owner.stateMachine.ChangeState(selectUnitState)
 

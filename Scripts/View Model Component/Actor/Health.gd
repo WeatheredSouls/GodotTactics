@@ -1,6 +1,7 @@
 extends Node
 class_name Health
 
+@export var minHP:int = 0
 var stats:Stats
 
 var HP:int: 
@@ -25,10 +26,10 @@ func _exit_tree():
 	stats.DidChangeNotification(StatTypes.Stat.MHP).disconnect(OnMHPDidChange)
 
 func OnHPWillChange(sender:Stats, vce:ValueChangeException):
-	vce.AddModifier(ClampValueModifier.new(999999, 0, MHP))
+	vce.AddModifier(ClampValueModifier.new(999999, minHP, MHP))
 
 func OnMHPDidChange(sender:Stats, oldValue:int):
 	if MHP > oldValue:
 		HP = HP + MHP - oldValue
 	else:
-		HP = clamp(HP, 0, MHP)
+		HP = clamp(HP, minHP, MHP)

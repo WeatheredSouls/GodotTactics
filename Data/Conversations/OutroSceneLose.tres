@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ConversationData" load_steps=5 format=3 uid="uid://bgsw083xefx6i"]
+
+[ext_resource type="Script" path="res://Scripts/Model/ConversationData.gd" id="1_gtq2x"]
+[ext_resource type="Script" path="res://Scripts/Model/SpeakerData.gd" id="1_lb4tq"]
+[ext_resource type="Texture2D" uid="uid://bw7tib5ocvpwl" path="res://Textures/UI/EvilAvatar.png" id="2_qycwj"]
+
+[sub_resource type="Resource" id="Resource_vomfw"]
+script = ExtResource("1_lb4tq")
+speaker = ExtResource("2_qycwj")
+anchor = 1
+messages = Array[String](["I told you to be afraid.", "But did you listen? No!", "Now you have to listen to my evil monologue.", "And it's going to be a long one.", "Bwa hahaha!"])
+
+[resource]
+script = ExtResource("1_gtq2x")
+list = Array[ExtResource("1_lb4tq")]([SubResource("Resource_vomfw")])

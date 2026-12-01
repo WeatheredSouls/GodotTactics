@@ -11,8 +11,8 @@ func Enter():
 	ar = Global.GetChildOfType(turn.ability, AbilityRange)
 	SelectTiles()
 	statPanelController.ShowPrimary(turn.actor)
-	if(ar.directionOriented):
-		RefreshSecondaryStatPanel(pos)
+#	if(!ar.directionOriented):
+#		RefreshSecondaryStatPanel(pos)
 
 func Exit():
 	super()
