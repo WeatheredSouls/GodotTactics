@@ -14,8 +14,7 @@ var rangeV:int:
 		return _GetRange().vertical
 
 func _GetRange():
-	var filtered: Array[Node] = self.get_parent().get_children().filter(func(node): return node is AbilityRange)
-	var range:AbilityRange = filtered[0]
+	var range:AbilityRange = Global.GetChildOfType(self.get_parent(), AbilityRange)
 	return range
 
 func GetTilesInArea(board:BoardCreator, pos:Vector2i):

@@ -5,9 +5,9 @@ var hitIndicator:HitSuccessIndicator
 var attacker:Unit
 
 func _ready():
-	var battle:BattleController = get_node("/root/Battle/Battle Controller")
-	hitIndicator = battle.get_node("Hit Success Indicator")
-	attacker = battle.GetParentUnit(self)
+	var battle:BattleController = Global.battleController
+	hitIndicator = battle.hitSuccessIndicator
+	attacker = Global.GetParentUnit(self)
 
 func Calculate(target:Tile):
 	pass

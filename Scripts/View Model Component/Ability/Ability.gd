@@ -7,8 +7,10 @@ signal DidPerformNotification()
 
 var battle:BattleController
 
+var unit:Unit
+
 func _ready():
-	battle = get_tree().root.get_node("Battle/Battle Controller")
+	battle = Global.battleController
 
 func CanPerform():
 	var exc:BaseException = BaseException.new(true)

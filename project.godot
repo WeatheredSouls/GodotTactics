@@ -15,6 +15,10 @@ run/main_scene="res://Scenes/Battle.tscn"
 config/features=PackedStringArray("4.1", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*res://Scripts/Global/Global.gd"
+
 [display]
 
 window/stretch/mode="canvas_items"

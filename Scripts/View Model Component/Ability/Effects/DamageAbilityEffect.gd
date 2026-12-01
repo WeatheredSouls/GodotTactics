@@ -2,7 +2,7 @@ extends BaseAbilityEffect
 class_name DamageAbilityEffect
 
 func Predict(target:Tile):
-	var attacker:Unit = battle.GetParentUnit(self)
+	var attacker:Unit = Global.GetParentUnit(self)
 	var defender:Unit = target.content
 	
 	# Get the attackers base attack stat considering

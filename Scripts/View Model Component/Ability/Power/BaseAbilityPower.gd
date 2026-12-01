@@ -5,7 +5,7 @@ var battle:BattleController
 var abilityController:AbilityMenuPanelController
 
 func _ready():
-	battle = get_tree().root.get_node("Battle/Battle Controller")
+	battle = Global.battleController
 	abilityController = battle.abilityMenuPanelController
 	abilityController.GetAttackNotification.connect(OnGetBaseAttack)
 	abilityController.GetDefenseNotification.connect(OnGetBaseDefense)

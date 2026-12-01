@@ -17,14 +17,14 @@ func _ready():
 	Round()
 
 func Round():
-	var bc:BattleController = get_parent()
+	var bc:BattleController = Global.battleController
 	await roundResume
 	while true:
 		roundBeganNotification.emit()
 		
 		var units:Array[Unit] = bc.units.duplicate()
 		for unit in units:
-			var s:Stats = unit.get_node("Stats")
+			var s:Stats = unit.stats
 			s.SetStat(StatTypes.Stat.CTR, s.GetStat(StatTypes.Stat.CTR) + s.GetStat(StatTypes.Stat.SPD)) 
 			
 		units.sort_custom(func(a,b): return GetCounter(a) > GetCounter(b))
@@ -40,7 +40,7 @@ func Round():
 				if(bc.turn.hasUnitActed):
 					cost+= actionCost
 				
-				var s:Stats = unit.get_node("Stats")
+				var s:Stats = unit.stats
 				s.SetStat(StatTypes.Stat.CTR, s.GetStat(StatTypes.Stat.CTR) - cost, false) 
 				turnCompletedNotification.emit(unit)
 		roundEndedNotification.emit()
@@ -51,7 +51,7 @@ func CanTakeTurn(target:Unit):
 	return exc.toggle
 	
 func GetCounter(target:Unit):
-	var s:Stats = target.get_node("Stats")
+	var s:Stats = target.stats
 	return s.GetStat(StatTypes.Stat.CTR)
 
 func TurnBeganNotification(unit:Unit):

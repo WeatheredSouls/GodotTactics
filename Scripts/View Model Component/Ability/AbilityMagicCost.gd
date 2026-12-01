@@ -14,12 +14,12 @@ func _exit_tree():
 	ability.DidPerformNotification.disconnect(OnDidPerformNotification)
 
 func OnCanPerformCheck(exc:BaseException):
-	var s:Stats = ability.battle.GetParentUnit(self).get_node("Stats")
+	var s:Stats = ability.unit.stats
 	var currentMP = s.GetStat(StatTypes.Stat.MP)
 	if currentMP < amount:
 		exc.FlipToggle()
 
 func OnDidPerformNotification():
-	var s:Stats = ability.battle.GetParentUnit(self).get_node("Stats")
+	var s:Stats = ability.unit.stats
 	var currentMP = s.GetStat(StatTypes.Stat.MP)
 	s.SetStat(StatTypes.Stat.MP, currentMP - amount)

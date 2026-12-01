@@ -8,7 +8,7 @@ static func AwardExperience(amount:int, party:Array[Node]):
 	# Grab a list of all of the rank components from our hero party
 	var ranks:Array[Rank] = []
 	for unit in party:
-		var r:Rank = unit.get_node("Rank")
+		var r:Rank = unit.rank
 		if(r != null):
 			ranks.append(r)
 	

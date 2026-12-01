@@ -16,7 +16,7 @@ func LoadMenu():
 	menuTitle= "Action"
 	menuOptions.append("Attack")
 	
-	var catalog:AbilityCatalog = turn.actor.get_node("Abilities/Ability Catalog")
+	var catalog:AbilityCatalog = turn.actor.catalog
 		
 	for i in catalog.CategoryCount():
 		menuOptions.append(catalog.GetCategory(i).name)

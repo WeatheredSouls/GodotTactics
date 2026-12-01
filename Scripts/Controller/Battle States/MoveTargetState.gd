@@ -6,7 +6,7 @@ var tiles = []
 
 func Enter():
 	super()
-	var mover:Movement = turn.actor.get_node("Movement")
+	var mover:Movement = turn.actor.movement
 	tiles = mover.GetTilesInRange(_owner.board)
 	_owner.board.SelectTiles(tiles)
 	RefreshPrimaryStatPanel(_owner.board.pos)

@@ -27,7 +27,7 @@ func Display(obj:Node):
 	background.texture = [allyBackground, enemyBackground].pick_random()
 	#avatar.texture = #Need a component which provides this data
 	nameLabel.text = obj.name
-	var stats:Stats = obj.get_node("Stats")
+	var stats:Stats = obj.stats
 	if stats:
 		hpLabel.text = "HP {0} / {1}".format([stats.GetStat(StatTypes.Stat.HP), stats.GetStat(StatTypes.Stat.MHP)])
 		mpLabel.text = "MP {0} / {1}".format([stats.GetStat(StatTypes.Stat.MP), stats.GetStat(StatTypes.Stat.MMP)])

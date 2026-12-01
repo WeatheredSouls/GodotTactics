@@ -12,5 +12,5 @@ func IsTarget(tile:Tile):
 	if(hasComponent != toggle):
 		return false
 	
-	var s:Stats = tile.content.get_node("Stats")
+	var s:Stats = tile.content.stats
 	return s != null && s.GetStat(StatTypes.Stat.HP) > 0

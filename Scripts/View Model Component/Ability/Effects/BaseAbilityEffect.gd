@@ -8,7 +8,7 @@ var abilityCont:AbilityMenuPanelController
 var hitController:HitSuccessIndicator
 
 func _ready():
-	battle = get_tree().root.get_node("Battle/Battle Controller")
+	battle = Global.battleController
 	abilityCont = battle.abilityMenuPanelController
 	hitController = battle.hitSuccessIndicator
 	
@@ -17,9 +17,9 @@ func Predict(target:Tile):
 	pass
 
 func Apply(target:Tile):
-	if self.get_node("Ability Effect Target").IsTarget(target) == false:
+	if Global.GetChildOfType(self, AbilityEffectTarget).IsTarget(target) == false:
 		return
-	if self.get_node("Hit Rate").RollForHit(target):
+	if Global.GetChildOfType(self, HitRate).RollForHit(target):
 		print("Hit")
 		hitController.HitNotification.emit(OnApply(target))
 	else:

@@ -26,7 +26,7 @@ func OnApply(target:Tile):
 		var defender:Unit = target.content		
 		
 		# Apply fall damage to the target
-		var s:Stats = defender.get_node("Stats")
+		var s:Stats = defender.stats
 		var currentHP = s.GetStat(StatTypes.Stat.HP)
 		s.SetStat(StatTypes.Stat.HP, currentHP + value)
 		

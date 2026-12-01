@@ -6,18 +6,15 @@ var secondarySlots:EquipSlots.Slot
 var slots:EquipSlots.Slot
 
 var _isEquipped:bool
-
 func OnEquip():
 	if _isEquipped:
 		return
 	
 	_isEquipped = true
 	
-	var features:Array[Node] = self.get_parent().get_children()
-	
-	var filteredArray = features.filter(func(node):return node is Feature)
-	for node in filteredArray:
-		node.Activate(self.get_parent().get_parent().get_parent())
+	var features:Array[Feature] = Global.GetChildrenOfType(self.get_parent(), Feature)
+	for node in features:
+		node.Activate(Global.GetParentUnit(self))
 
 
 func OnUnEquip():
@@ -26,7 +23,6 @@ func OnUnEquip():
 	
 	_isEquipped = false
 	
-	var features:Array[Node] = self.get_parent().get_children()
-	var filteredArray = features.filter(func(node):return node is Feature)
-	for node in filteredArray:
+	var features:Array[Feature] = Global.GetChildrenOfType(self.get_parent(), Feature)
+	for node in features:
 		node.Deactivate()

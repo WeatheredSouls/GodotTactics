@@ -15,9 +15,8 @@ func Add(status_effect:GDScript,status_condition:GDScript, effect_name:String = 
 		print("Not Status Condition")
 		return null
 	
-	var children:Array[Node] = self.get_children()
 	var filtered:Array[StatusEffect]
-	filtered.assign(children.filter(func(node): return is_instance_of(node, status_effect)))
+	filtered.assign(Global.GetChildrenOfType(self, status_effect))
 	
 	if not filtered:
 		self.add_child(effect)
@@ -34,9 +33,7 @@ func Remove(target:StatusCondition):
 	var effect:StatusEffect = target.get_parent()
 	target.queue_free()
 	
-	var children:Array[Node] = effect.get_children()
-	var condition:Array[StatusCondition]
-	condition.assign(children.filter(func(node): return node is StatusCondition && !node.is_queued_for_deletion()))
+	var condition:Array[StatusCondition] = Global.GetChildrenOfType(effect, StatusCondition)
 	if condition.is_empty():
 		RemovedNotificication.emit(effect)
 		effect.queue_free()

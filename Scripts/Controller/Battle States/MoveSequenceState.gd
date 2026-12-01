@@ -7,7 +7,7 @@ func Enter():
 	Sequence()
 
 func Sequence():  
-	var m:Movement = turn.actor.get_node("Movement")
+	var m:Movement = turn.actor.movement
 	_owner.cameraController.setFollow(turn.actor)
 	await m.Traverse(_owner.currentTile)
   

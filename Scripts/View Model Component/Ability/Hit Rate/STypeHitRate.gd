@@ -17,7 +17,7 @@ func Calculate(target:Tile):
 	return Final(res)
 
 func GetResistance(target:Unit):
-	var s:Stats = target.get_node("Stats")
+	var s:Stats = target.stats
 	return clamp(s.GetStat(StatTypes.Stat.RES), 0, 100)
 
 func AdjustForRelativeFacing(target:Unit, rate:int):

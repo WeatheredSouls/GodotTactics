@@ -23,24 +23,18 @@ func _init():
 
 	
 func Employ():
-	for child in self.get_parent().get_children():
-		if child is Stats:
-			stats = child
+	stats = self.get_parent().stats
 	stats.DidChangeNotification(StatTypes.Stat.LVL).connect(OnLvlChangeNotification)	
 
-	var features:Array[Node] = self.get_children()
-	
-	var filteredArray = features.filter(func(node):return node is Feature)
-	for node in filteredArray:
+	var features:Array[Feature] = Global.GetChildrenOfType(self, Feature)
+	for node in features:
 		node.Activate(self.get_parent())
 	
-func UnEmploy():
-	var features:Array[Node] = self.get_children()
-	
-	var filteredArray = features.filter(func(node):return node is Feature)
-	for node in filteredArray:
+func UnEmploy():	
+	var features:Array[Feature] = Global.GetChildrenOfType(self, Feature)
+	for node in features:
 		node.Deactivate()
-
+	
 	stats.DidChangeNotification(StatTypes.Stat.LVL).disconnect(OnLvlChangeNotification)
 	stats = null
 

@@ -16,11 +16,11 @@
 [node name="Raise" type="Node"]
 script = ExtResource("1_ycvoc")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_ffc1m")
 horizontal = 4
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Specify Ability Area" type="Node" parent="."]
 script = ExtResource("3_b8esa")
 horizontal = 1
 vertical = 2
@@ -36,19 +36,19 @@ amount = 22
 [node name="Heal" type="Node" parent="."]
 script = ExtResource("6_44st6")
 
-[node name="Hit Rate" type="Node" parent="Heal"]
+[node name="Full Type Hit Rate" type="Node" parent="Heal"]
 script = ExtResource("7_3d1p6")
 
-[node name="Ability Effect Target" type="Node" parent="Heal"]
+[node name="Undead Ability Effect Target" type="Node" parent="Heal"]
 script = ExtResource("8_ykesu")
 
 [node name="Damage" type="Node" parent="."]
 script = ExtResource("9_mcka3")
 
-[node name="Hit Rate" type="Node" parent="Damage"]
+[node name="A Type Hit Rate" type="Node" parent="Damage"]
 script = ExtResource("10_2qfqn")
 
-[node name="Ability Effect Target" type="Node" parent="Damage"]
+[node name="Undead Ability Effect Target" type="Node" parent="Damage"]
 script = ExtResource("8_ykesu")
 toggle = true
 
@@ -56,8 +56,8 @@ toggle = true
 script = ExtResource("11_v1k8i")
 percent = 0.25
 
-[node name="Hit Rate" type="Node" parent="Revive"]
+[node name="Full Type Hit Rate" type="Node" parent="Revive"]
 script = ExtResource("7_3d1p6")
 
-[node name="Ability Effect Target" type="Node" parent="Revive"]
+[node name="KOd Ability Effect Target" type="Node" parent="Revive"]
 script = ExtResource("12_d44gt")

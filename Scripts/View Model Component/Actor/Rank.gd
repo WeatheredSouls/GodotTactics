@@ -22,7 +22,7 @@ var levelPercent:float:
 		return (float)(LVL - minLevel) / (float)(maxLevel - minLevel)
 
 func _ready():
-	stats = get_node("../Stats")
+	stats = get_parent().stats
 	stats.WillChangeNotification(StatTypes.Stat.EXP).connect(OnExpWillChange)
 	stats.DidChangeNotification(StatTypes.Stat.EXP).connect(OnExpDidChange)
 

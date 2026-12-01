@@ -12,12 +12,12 @@
 [node name="Holy" type="Node"]
 script = ExtResource("1_3y7jf")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_2edqw")
 horizontal = 3
 minH = 1
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Specify Ability Area" type="Node" parent="."]
 script = ExtResource("3_d5arl")
 horizontal = 1
 vertical = 1
@@ -33,8 +33,8 @@ amount = 32
 [node name="Damage" type="Node" parent="."]
 script = ExtResource("6_pinqm")
 
-[node name="Hit Rate" type="Node" parent="Damage"]
+[node name="A Type Hit Rate" type="Node" parent="Damage"]
 script = ExtResource("7_0lwfh")
 
-[node name="Ability Effect Target" type="Node" parent="Damage"]
+[node name="Default Ability Effect Target" type="Node" parent="Damage"]
 script = ExtResource("8_7xfsr")

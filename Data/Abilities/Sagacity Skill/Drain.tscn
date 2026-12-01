@@ -14,12 +14,12 @@
 [node name="Drain" type="Node"]
 script = ExtResource("1_q00ob")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_mdtml")
 horizontal = 4
 minH = 1
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Unit Ability Area" type="Node" parent="."]
 script = ExtResource("3_tus1q")
 
 [node name="Magical Ability Power" type="Node" parent="."]
@@ -33,18 +33,18 @@ amount = 12
 [node name="Damage" type="Node" parent="."]
 script = ExtResource("6_w0frg")
 
-[node name="Hit Rate" type="Node" parent="Damage"]
+[node name="A Type Hit Rate" type="Node" parent="Damage"]
 script = ExtResource("7_agmcp")
 
-[node name="Ability Effect Target" type="Node" parent="Damage"]
+[node name="Default Ability Effect Target" type="Node" parent="Damage"]
 script = ExtResource("8_l22tf")
 
 [node name="Absorb" type="Node" parent="." node_paths=PackedStringArray("effect")]
 script = ExtResource("9_aibc8")
 effect = NodePath("../Damage")
 
-[node name="Hit Rate" type="Node" parent="Absorb"]
+[node name="Full Type Hit Rate" type="Node" parent="Absorb"]
 script = ExtResource("10_xkcqm")
 
-[node name="Ability Effect Target" type="Node" parent="Absorb"]
+[node name="Default Ability Effect Target" type="Node" parent="Absorb"]
 script = ExtResource("8_l22tf")

@@ -36,7 +36,7 @@ func SpawnTestUnits():
 	locations.assign(board.tiles.values())
 	for recipe in recipes:
 		var level = randi_range(9,11)
-		var unit:Unit = UnitFactory.Create(recipe, level, _owner)
+		var unit:Unit = UnitFactory.Create(recipe, level)
 		
 		var random = randi_range(0, locations.size() - 1)
 		var randomTile:Tile = locations[random]

@@ -14,11 +14,11 @@
 [node name="Cure" type="Node"]
 script = ExtResource("1_mcyn8")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_8ptfe")
 horizontal = 4
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Specify Ability Area" type="Node" parent="."]
 script = ExtResource("3_hc4pe")
 horizontal = 1
 vertical = 1
@@ -34,18 +34,18 @@ amount = 6
 [node name="Heal" type="Node" parent="."]
 script = ExtResource("6_rbshu")
 
-[node name="Hit Rate" type="Node" parent="Heal"]
+[node name="Full Type Hit Rate" type="Node" parent="Heal"]
 script = ExtResource("7_h24to")
 
-[node name="Ability Effect Target" type="Node" parent="Heal"]
+[node name="Undead Ability Effect Target" type="Node" parent="Heal"]
 script = ExtResource("8_hu7q3")
 
 [node name="Damage" type="Node" parent="."]
 script = ExtResource("9_thsg5")
 
-[node name="Hit Rate" type="Node" parent="Damage"]
+[node name="A Type Hit Rate" type="Node" parent="Damage"]
 script = ExtResource("10_thca7")
 
-[node name="Ability Effect Target" type="Node" parent="Damage"]
+[node name="Undead Ability Effect Target" type="Node" parent="Damage"]
 script = ExtResource("8_hu7q3")
 toggle = true

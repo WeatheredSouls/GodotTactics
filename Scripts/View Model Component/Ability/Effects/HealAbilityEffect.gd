@@ -2,7 +2,7 @@ extends BaseAbilityEffect
 class_name HealAbilityEffect
 
 func Predict(target:Tile):
-	var attacker:Unit = battle.GetParentUnit(self)
+	var attacker:Unit = Global.GetParentUnit(self)
 	var defender:Unit = target.content
 	
 	return GetStat(attacker, defender, abilityCont.GetPowerNotification, 0)
@@ -20,7 +20,7 @@ func OnApply(target:Tile):
 	value = clamp(value, minDamage, maxDamage)
 		
 	# Apply the damage to the target
-	var s:Stats = defender.get_node("Stats")
+	var s:Stats = defender.stats
 	var currentHP = s.GetStat(StatTypes.Stat.HP)
 	s.SetStat(StatTypes.Stat.HP, currentHP + value)
 	return value

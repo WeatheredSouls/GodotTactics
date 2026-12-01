@@ -10,19 +10,19 @@
 [node name="Shove" type="Node"]
 script = ExtResource("1_wqc67")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_r5hb1")
 minH = 1
 vertical = 2
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Unit Ability Area" type="Node" parent="."]
 script = ExtResource("3_v8nps")
 
 [node name="Knockback" type="Node" parent="."]
 script = ExtResource("4_ofn8n")
 
-[node name="Hit Rate" type="Node" parent="Knockback"]
+[node name="Full Type Hit Rate" type="Node" parent="Knockback"]
 script = ExtResource("5_31l8j")
 
-[node name="Ability Effect Target" type="Node" parent="Knockback"]
+[node name="Default Ability Effect Target" type="Node" parent="Knockback"]
 script = ExtResource("6_222km")

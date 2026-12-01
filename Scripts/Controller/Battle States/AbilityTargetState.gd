@@ -8,8 +8,7 @@ var ar:AbilityRange
 
 func Enter():
 	super()
-	var filtered: Array[Node] = turn.ability.get_children().filter(func(node): return node is AbilityRange)
-	ar = filtered[0]
+	ar = Global.GetChildOfType(turn.ability, AbilityRange)
 	SelectTiles()
 	statPanelController.ShowPrimary(turn.actor)
 	if(ar.directionOriented):

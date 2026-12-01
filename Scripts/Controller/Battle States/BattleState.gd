@@ -36,7 +36,7 @@ var hitSuccessIndicator:HitSuccessIndicator:
 		return _owner.hitSuccessIndicator
 
 func _ready():
-	_owner = get_node("../../")
+	_owner = Global.battleController
 
 func AddListeners():
 	_owner.inputController.moveEvent.connect(OnMove)

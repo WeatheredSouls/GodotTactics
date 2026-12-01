@@ -12,12 +12,12 @@
 [node name="Blind" type="Node"]
 script = ExtResource("1_5ec32")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_gvtve")
 horizontal = 4
 minH = 1
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Unit Ability Area" type="Node" parent="."]
 script = ExtResource("3_4hq06")
 
 [node name="Ability Magic Cost" type="Node" parent="."]
@@ -30,8 +30,8 @@ status_effect = ExtResource("6_l3yre")
 effect_name = "Blind"
 duration = 10
 
-[node name="Hit Rate" type="Node" parent="Inflict Blind"]
+[node name="S Type Hit Rate" type="Node" parent="Inflict Blind"]
 script = ExtResource("7_h36eo")
 
-[node name="Ability Effect Target" type="Node" parent="Inflict Blind"]
+[node name="Default Ability Effect Target" type="Node" parent="Inflict Blind"]
 script = ExtResource("8_g4cru")

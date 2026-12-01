@@ -2,7 +2,7 @@ extends BaseAbilityPower
 class_name WeaponAbilityPower
 
 func GetBaseAttack():
-	var stats:Stats = battle.GetParentUnit(self).get_node("Stats")
+	var stats:Stats = Global.GetParentUnit(self).stats
 	return stats.GetStat(StatTypes.Stat.ATK)
 	
 func GetBaseDefense(target:Unit):
@@ -15,11 +15,9 @@ func GetPower():
 	
 func PowerFromEquippedWeapon():
 	var power = 0
-	var eq:Equipment = battle.GetParentUnit(self).get_node("Equipment")
+	var eq:Equipment = Global.GetParentUnit(self).equipment
 	var item:Equippable = eq.GetItem(EquipSlots.Slot.PRIMARY)
-	var features:Array[StatModifierFeature] 
-	var children = item.get_children()
-	features.assign(children.filter(func(node): return is_instance_of(node, StatModifierFeature)))
+	var features:Array[StatModifierFeature] = Global.GetChildrenOfType(item, StatModifierFeature)
 	
 	for feature in features:
 		if feature.type == StatTypes.Stat.ATK:
@@ -27,7 +25,7 @@ func PowerFromEquippedWeapon():
 	return power
 	
 func UnarmedPower():
-	var job:Job = battle.GetParentUnit(self).get_node("Job")
+	var job:Job = Global.GetParentUnit(self).job
 	for i in job.statOrder.size():
 		if job.statOrder[i] == StatTypes.Stat.ATK:
 			return job.baseStats[i]

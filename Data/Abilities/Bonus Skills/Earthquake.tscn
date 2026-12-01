@@ -11,12 +11,12 @@
 [node name="Earthquake" type="Node"]
 script = ExtResource("1_65t5e")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_wwo8p")
 horizontal = 5
 minH = 1
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Line Ability Area" type="Node" parent="."]
 script = ExtResource("3_uyvsc")
 horizontal = 5
 vertical = 5
@@ -29,8 +29,8 @@ amount = 7
 [node name="Deform Terrain" type="Node" parent="."]
 script = ExtResource("5_s1ype")
 
-[node name="Hit Rate" type="Node" parent="Deform Terrain"]
+[node name="Full Type Hit Rate" type="Node" parent="Deform Terrain"]
 script = ExtResource("6_igo07")
 
-[node name="Ability Effect Target" type="Node" parent="Deform Terrain"]
+[node name="Tile Ability Effect Target" type="Node" parent="Deform Terrain"]
 script = ExtResource("7_w1v1s")

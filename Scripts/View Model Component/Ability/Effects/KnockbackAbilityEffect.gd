@@ -7,7 +7,7 @@ class_name KnockbackAbilityEffect
 var knockbackLocation:Tile
 
 func Predict(target:Tile):
-	var attacker:Unit = battle.GetParentUnit(self)
+	var attacker:Unit = Global.GetParentUnit(self)
 	var defender:Unit = target.content
 	
 	var newDirection:Directions.Dirs = Directions.GetDirection(attacker.tile, target)
@@ -44,14 +44,14 @@ func OnApply(target:Tile):
 	var value:int = Predict(target)
 
 	# Apply the damage to the target
-	var s:Stats = defender.get_node("Stats")
+	var s:Stats = defender.stats
 	var currentHP = s.GetStat(StatTypes.Stat.HP)
 	s.SetStat(StatTypes.Stat.HP, currentHP + value)
 	
 	# Apply damage to anyone we bumped into
 	if knockbackLocation.height == target.height:
 		if knockbackLocation.content:
-			var bumpStats:Stats = knockbackLocation.content.get_node("Stats")
+			var bumpStats:Stats = knockbackLocation.content.stats
 			var bumpCurrentHP = bumpStats.GetStat(StatTypes.Stat.HP)
 			bumpStats.SetStat(StatTypes.Stat.HP, bumpCurrentHP - bounceDamage)
 	

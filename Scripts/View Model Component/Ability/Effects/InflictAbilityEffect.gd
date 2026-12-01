@@ -13,7 +13,7 @@ func OnApply(target:Tile):
 	if unit == null:
 		return 0
 	
-	var status:Status = unit.get_node("Status")
+	var status:Status = unit.status
 	
 	var condition:DurationStatusCondition
 	condition = status.Add(status_effect , DurationStatusCondition, effect_name, "Duration Condition")

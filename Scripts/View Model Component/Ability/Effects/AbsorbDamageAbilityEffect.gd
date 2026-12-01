@@ -18,7 +18,7 @@ func Predict(target:Tile):
 	return 0
 
 func OnApply(target:Tile):
-	var s:Stats = battle.GetParentUnit(self).get_node("Stats")
+	var s:Stats = Global.GetParentUnit(self).stats
 	var currentHP = s.GetStat(StatTypes.Stat.HP)
 	s.SetStat(StatTypes.Stat.HP, currentHP + amount)
 	return amount

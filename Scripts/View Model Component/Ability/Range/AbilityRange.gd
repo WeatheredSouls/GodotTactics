@@ -10,11 +10,8 @@ func _get_directionOriented():
 	return false
 
 var unit:Unit:
-	get:
-		var battle:BattleController
-		battle = get_tree().root.get_node("Battle/Battle Controller")
-		
-		return battle.GetParentUnit(self)
+	get:		
+		return get_parent().unit
 
 func GetTilesInRange(board:BoardCreator):
 	pass

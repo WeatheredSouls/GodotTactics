@@ -11,8 +11,7 @@ var unitTargetList:Array[Tile] = []
 
 func Enter():
 	super()
-	var filtered = turn.ability.get_children().filter(func(node): return node is AbilityArea)
-	aa = filtered[0]
+	aa = Global.GetChildOfType(turn.ability, AbilityArea)
 	tiles = aa.GetTilesInArea(board, pos)
 	board.SelectTiles(tiles)
 	FindTargets()
@@ -57,9 +56,9 @@ func FindTargets():
 			unitTargetList.append(turn.targets[0])
 
 func IsTarget(tile:Tile):
-	var children:Array[Node] = turn.ability.find_children("*", "BaseAbilityEffect", false)
+	var children:Array[BaseAbilityEffect] = Global.GetChildrenOfType(turn.ability, BaseAbilityEffect)
 	for child in children:
-		var targeter:AbilityEffectTarget = child.get_node("Ability Effect Target")
+		var targeter:AbilityEffectTarget = Global.GetChildOfType(child, AbilityEffectTarget)
 		if targeter.IsTarget(tile):
 			return true
 	return false
@@ -85,11 +84,11 @@ func UpdateHitSuccessIndicator():
 	var amount:int = 0
 	var target:Tile = turn.targets[index]
 	
-	var children:Array[Node] = turn.ability.find_children("*", "BaseAbilityEffect", false)
+	var children:Array[BaseAbilityEffect] = Global.GetChildrenOfType(turn.ability, BaseAbilityEffect)
 	for child in children:
-		var targeter:AbilityEffectTarget = child.get_node("Ability Effect Target")
+		var targeter:AbilityEffectTarget = Global.GetChildOfType(child, AbilityEffectTarget)
 		if targeter.IsTarget(target):
-			var hitRate:HitRate = child.get_node("Hit Rate")
+			var hitRate:HitRate = Global.GetChildOfType(child, HitRate)
 			chance = hitRate.Calculate(target)
 			amount = child.Predict(target)
 			break

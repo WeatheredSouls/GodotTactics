@@ -16,7 +16,7 @@ var MHP:int:
 		stats.SetStat(StatTypes.Stat.MHP, value)
 
 func _ready():
-	stats = get_node("../Stats")
+	stats = get_parent().stats
 	stats.WillChangeNotification(StatTypes.Stat.HP).connect(OnHPWillChange)
 	stats.DidChangeNotification(StatTypes.Stat.MHP).connect(OnMHPDidChange)
 

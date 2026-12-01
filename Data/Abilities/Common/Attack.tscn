@@ -11,11 +11,11 @@
 [node name="Attack" type="Node"]
 script = ExtResource("1_gm1xc")
 
-[node name="Ability Range" type="Node" parent="."]
+[node name="Constant Ability Range" type="Node" parent="."]
 script = ExtResource("2_8a3vv")
 minH = 1
 
-[node name="Ability Area" type="Node" parent="."]
+[node name="Specify Ability Area" type="Node" parent="."]
 script = ExtResource("3_0hkvj")
 horizontal = 0
 vertical = 5
@@ -27,8 +27,8 @@ level = 45
 [node name="Damage" type="Node" parent="."]
 script = ExtResource("5_q2ate")
 
-[node name="Hit Rate" type="Node" parent="Damage"]
+[node name="A Type Hit Rate" type="Node" parent="Damage"]
 script = ExtResource("6_niq05")
 
-[node name="Ability Effect Target" type="Node" parent="Damage"]
+[node name="Default Ability Effect Target" type="Node" parent="Damage"]
 script = ExtResource("7_4s7dm")

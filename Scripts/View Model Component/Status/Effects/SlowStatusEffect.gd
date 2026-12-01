@@ -5,7 +5,7 @@ var myStats:Stats
 const speedModifier = 0.5
 
 func _enter_tree():
-	myStats = self.get_parent().get_parent().get_node("Stats")
+	myStats = Global.GetParentUnit(self).stats
 	if myStats:
 		myStats.WillChangeNotification(StatTypes.Stat.CTR).connect(OnCounterWillChange)
 		

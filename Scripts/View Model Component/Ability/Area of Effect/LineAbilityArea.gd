@@ -13,7 +13,7 @@ func GetTilesInArea(board:BoardCreator, pos:Vector2i):
 	var retValue:Array[Tile] = []
 	
 	targetTile = board.GetTile(pos)
-	unitTile = board.get_parent().GetParentUnit(self).tile
+	unitTile = Global.GetParentUnit(self).tile
 	
 	var numberSteps = LongestSide(unitTile.pos, targetTile.pos)
 	var maxSteps = rangeH if useAbilityRange else horizontal

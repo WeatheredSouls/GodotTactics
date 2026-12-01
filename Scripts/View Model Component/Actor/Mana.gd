@@ -18,12 +18,12 @@ var MMP:int:
 		stats.SetStat(StatTypes.Stat.MMP, value)
 
 func _ready():
-	stats = get_node("../Stats")
+	unit = get_parent()
+	stats = unit.stats
 	stats.WillChangeNotification(StatTypes.Stat.MP).connect(OnHPWillChange)
-	stats.DidChangeNotification(StatTypes.Stat.MMP).connect(OnMHPDidChange)
+	stats.DidChangeNotification(StatTypes.Stat.MMP).connect(OnMHPDidChange)	
 	
-	unit = get_node("../")
-	turnController = get_node("../../").turnOrderController
+	turnController = Global.battleController.turnOrderController
 	turnController.TurnBeganNotification(unit).connect(OnTurnBegan)
 	
 func _exit_tree():

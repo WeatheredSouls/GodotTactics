@@ -5,11 +5,11 @@ var myStats:Stats
 var hitIndicator:HitSuccessIndicator
 
 func _enter_tree():
-	myStats = self.get_parent().get_parent().get_node("Stats")
+	myStats = Global.GetParentUnit(self).stats
 	if myStats:
 		myStats.WillChangeNotification(StatTypes.Stat.CTR).connect(OnCounterWillChange)
 	
-	hitIndicator = get_node("/root/Battle/Battle Controller/Hit Success Indicator")
+	hitIndicator = Global.battleController.hitSuccessIndicator
 	if hitIndicator:
 		hitIndicator.AutomaticHitCheckNotification.connect(OnAutomaticHitCheck)
 		
@@ -20,7 +20,7 @@ func OnCounterWillChange(sender:Stats, exc:ValueChangeException):
 	exc.FlipToggle()
 
 func OnAutomaticHitCheck(exc:MatchException):
-	var _owner:Unit = GetParentUnit(self)
+	var _owner:Unit = Global.GetParentUnit(self)
 	if _owner == exc.target:
 		exc.FlipToggle()
 

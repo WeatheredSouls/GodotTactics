@@ -14,7 +14,7 @@ func Exit():
 	await statPanelController.HidePrimary()
 
 func LoadMenu():
-	catalog = turn.actor.get_node("Abilities/Ability Catalog")	
+	catalog = turn.actor.catalog
 	var container:Node = catalog.GetCategory(category)
 	menuTitle = container.name
 	
@@ -26,7 +26,7 @@ func LoadMenu():
 	
 	for i in count:
 		var ability:Ability = catalog.GetAbility(category, i)
-		var cost:AbilityMagicCost = ability.get_node_or_null("Ability Magic Cost")
+		var cost:AbilityMagicCost = Global.GetChildOfType(ability, AbilityMagicCost)
 		if cost:
 			menuOptions.append("{0}: {1}".format([ability.name, cost.amount]))
 		else:

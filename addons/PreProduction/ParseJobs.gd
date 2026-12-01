@@ -80,10 +80,9 @@ func Create(fullPath:String):
 	return scene
 
 func GetFeature(job:Job, type:StatTypes.Stat):
-	var nodeArray:Array[Node] = job.get_children()
-	var filteredArray = nodeArray.filter(func(node):return node is Feature)
+	var featureArray:Array[Feature] = Global.GetChildrenOfType(job, Feature)
 	
-	for smf in filteredArray:
+	for smf in featureArray:
 		if smf.type == type:
 			return smf
 	

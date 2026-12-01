@@ -5,7 +5,7 @@ class_name StatModifierFeature
 @export var amount:int
 var stats:Stats:
 	get:
-		return _target.get_node("Stats")
+		return _target.stats
 
 func OnApply():
 	var startValue = stats.GetStat(type)
